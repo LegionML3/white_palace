@@ -75,7 +75,7 @@ if (dialog) {
     const product = products.find((item) => item.id === productId) || products[0];
     returnFocus = trigger instanceof HTMLElement ? trigger : null;
     productSelect.value = product.id;
-    quantitySelect.value = String(Math.min(6, Math.max(1, Number(quantity) || 1)));
+    quantitySelect.value = String(Math.min(10, Math.max(1, Number(quantity) || 1)));
     message.textContent = "";
     form.hidden = false;
     success.hidden = true;
