@@ -3,7 +3,7 @@ import { CATALOG_ITEMS, PRICING_CONFIG, getItemPrice, getProductImages, getProdu
 // Showcase and catalog interactions.
 const products = CATALOG_ITEMS.map((item) => ({
   ...item,
-  version: item.edition === "premium-tree" || item.hasTree ? "Premium" : "Standard",
+  version: item.edition === "premium-tree" || item.hasTree ? "Premium" : "Regular",
   price: getItemPrice(item)
 }));
 const THEMES = [...new Set(CATALOG_ITEMS.map((item) => item.theme))];
@@ -81,7 +81,7 @@ function renderHeroProduct(product) {
   outlineWord.classList.add("changing");
 
   window.setTimeout(() => {
-    variantName.textContent = `${product.finish} · ${product.version}${product.hasTree ? " (+ Tree)" : ""}`;
+    variantName.textContent = product.hasTree ? "Premium (+ Tree)" : "Regular";
     productName.textContent = product.name;
     outlineWord.textContent = themeOutlines[product.theme];
     price.textContent = formatMoney(product.price);
@@ -96,7 +96,7 @@ function renderHeroProduct(product) {
 
 function selectTheme(theme) {
   currentTheme = theme;
-  const product = products.find((item) => item.theme === theme && item.version === "Standard");
+  const product = products.find((item) => item.theme === theme && item.version === "Regular");
   currentIndex = products.indexOf(product);
   renderHeroProduct(product);
 
@@ -141,8 +141,8 @@ THEMES.forEach((theme) => {
 
 function matchesSearch(product, query) {
   if (!query) return true;
-  const edition = product.hasTree ? "Premium + Tree" : "Standard";
-  return `${product.name} ${product.theme} ${product.finish} ${edition}`
+  const edition = product.hasTree ? "Premium + Tree" : "Regular";
+  return `${product.name} ${product.theme} ${edition}`
     .toLowerCase()
     .includes(query.toLowerCase());
 }
@@ -151,13 +151,13 @@ function createProductCard(product) {
   const card = document.createElement("article");
   card.className = `product-card catalog-reveal${searchQuery ? " search-match" : ""}`;
   card.innerHTML = `
-    <a class="card-art" href="product.html?id=${encodeURIComponent(product.id)}" aria-label="View ${product.name}, ${product.finish}, ${product.version}">
+    <a class="card-art" href="./product.html?id=${encodeURIComponent(product.id)}" aria-label="View ${product.name}, ${product.version}">
     </a>
     <div class="card-body">
       <span class="card-theme">${product.theme}</span>
       <h3 class="card-name">${product.name}</h3>
       <div class="card-footer">
-        <span class="card-edition">${product.finish} · ${product.version}${product.hasTree ? " · with tree" : ""}</span>
+        <span class="card-edition">${product.hasTree ? "Premium · with mini tree" : "Regular edition"}</span>
         <span class="card-price">${formatMoney(product.price)}</span>
       </div>
       <button class="card-preorder" type="button" data-preorder-product="${product.id}">Reserve</button>
@@ -190,7 +190,7 @@ function renderCatalog() {
     const emptyState = document.createElement("p");
     emptyState.className = "empty-state";
     emptyState.textContent = searchQuery
-      ? `No globes match “${searchQuery}”. Try another theme or finish.`
+      ? `No globes match “${searchQuery}”. Try another theme or edition.`
       : "No snow globes match these filters.";
     productGrid.appendChild(emptyState);
     loadMore.classList.add("hidden");
@@ -282,7 +282,7 @@ function updateSearchSuggestions() {
     suggestion.className = "search-suggestion";
     suggestion.setAttribute("role", "option");
     suggestion.dataset.searchSuggestion = product.name;
-    suggestion.textContent = `${product.name} · ${product.finish} · ${product.hasTree ? "Premium + Tree" : "Standard"}`;
+    suggestion.textContent = `${product.name} · ${product.hasTree ? "Premium + Tree" : "Regular"}`;
     searchSuggestions.appendChild(suggestion);
   });
   searchSuggestions.hidden = matches.length === 0;
@@ -399,7 +399,7 @@ const initialTheme = initialParams.get("theme");
 const initialEdition = initialParams.get("edition");
 searchQuery = initialParams.get("q")?.trim() || "";
 themeFilter = THEMES.includes(initialTheme) ? initialTheme : "All";
-versionFilter = ["Standard", "Premium"].includes(initialEdition) ? initialEdition : "All";
+versionFilter = ["Regular", "Premium"].includes(initialEdition) ? initialEdition : "All";
 if (searchQuery) {
   themeFilter = "All";
   versionFilter = "All";

@@ -68,12 +68,12 @@
         <h1>White Palace Price Editor</h1>
         <p>Review and adjust the local catalog. This page is a private editing utility; it does not add controls to the public storefront.</p>
       </div>
-      <span class="badge" id="itemCount">28 products</span>
+      <span class="badge" id="itemCount">14 products</span>
     </header>
 
     <section class="price-settings" aria-label="Global prices">
-      <label>Standard base price
-        <input id="standardPrice" type="number" min="0" step="0.01">
+      <label>Regular base price
+        <input id="regularPrice" type="number" min="0" step="0.01">
       </label>
       <label>Premium tree add-on
         <input id="treeAddon" type="number" min="0" step="0.01">
@@ -81,7 +81,7 @@
       <label>Currency symbol
         <input id="currencySymbol" type="text" maxlength="5">
       </label>
-      <p class="hint">Standard price + finish adjustment. Premium (+ Tree) adds the tree amount. A product override replaces its calculated price.</p>
+      <p class="hint">Regular globes use the base price. Premium (+ Tree) adds the tree amount. A product override replaces its calculated price.</p>
     </section>
 
     <section class="filters" aria-label="Catalog filters">
@@ -91,7 +91,7 @@
       <label>Edition
         <select id="editionFilter">
           <option value="all">All editions</option>
-          <option value="standard">Standard</option>
+          <option value="regular">Regular</option>
           <option value="premium-tree">Premium (+ Tree)</option>
         </select>
       </label>
@@ -101,7 +101,7 @@
       <table>
         <thead>
           <tr>
-            <th>Product</th><th>Theme</th><th>Edition</th><th>Finish</th><th>Calculated price</th><th>Price override</th>
+            <th>Product</th><th>Theme</th><th>Edition</th><th>Calculated price</th><th>Price override</th>
           </tr>
         </thead>
         <tbody id="catalogRows"></tbody>
@@ -118,13 +118,12 @@
   </main>
 
   <script type="module">
-    import { CATALOG_ITEMS, PRICING_CONFIG, THEMES } from "./data.js";
+    import { CATALOG_ITEMS, PRICING_CONFIG, PRODUCT_IMAGES, THEMES } from "./data.js";
 
     const config = {
-      standardPrice: PRICING_CONFIG.standardPrice,
+      regularPrice: PRICING_CONFIG.regularPrice,
       premiumTreeAddon: PRICING_CONFIG.premiumTreeAddon,
-      currencySymbol: PRICING_CONFIG.currencySymbol,
-      finishPriceAdjustments: { ...PRICING_CONFIG.finishPriceAdjustments }
+      currencySymbol: PRICING_CONFIG.currencySymbol
     };
     const items = CATALOG_ITEMS.map((item) => ({ ...item }));
     const rows = document.getElementById("catalogRows");
@@ -133,7 +132,7 @@
     const editionFilter = document.getElementById("editionFilter");
 
     THEMES.forEach((theme) => themeFilter.add(new Option(theme, theme)));
-    document.getElementById("standardPrice").value = config.standardPrice;
+    document.getElementById("regularPrice").value = config.regularPrice;
     document.getElementById("treeAddon").value = config.premiumTreeAddon;
     document.getElementById("currencySymbol").value = config.currencySymbol;
     document.getElementById("itemCount").textContent = `${items.length} products`;
@@ -141,7 +140,7 @@
     function currentPrice(item) {
       if (Number.isFinite(item.priceOverride)) return item.priceOverride;
       const addon = item.hasTree || item.edition === "premium-tree" ? config.premiumTreeAddon : 0;
-      return config.standardPrice + addon + (config.finishPriceAdjustments[item.finish] || 0);
+      return config.regularPrice + addon;
     }
 
     function priceText(value) {
@@ -157,18 +156,16 @@
 
       visible.forEach((item) => {
         const row = document.createElement("tr");
-        const editionLabel = item.edition === "premium-tree" ? "Premium (+ Tree)" : "Standard";
+        const editionLabel = item.edition === "premium-tree" ? "Premium (+ Tree)" : "Regular";
         row.innerHTML = `
           <td><span class="product-name"></span><span class="subtle">${item.id}</span></td>
           <td></td>
           <td><span class="edition"></span></td>
-          <td></td>
           <td class="money"></td>
           <td><input class="override-input" type="number" min="0" step="0.01" aria-label="Price override for ${item.name}" placeholder="Default"></td>`;
         row.querySelector(".product-name").textContent = item.name;
         row.children[1].textContent = item.theme;
         row.querySelector(".edition").textContent = editionLabel;
-        row.children[3].textContent = item.finish;
         row.querySelector(".money").textContent = priceText(currentPrice(item));
         const override = row.querySelector(".override-input");
         override.value = Number.isFinite(item.priceOverride) ? item.priceOverride : "";
@@ -181,7 +178,7 @@
       });
 
       if (!visible.length) {
-        rows.innerHTML = '<tr><td class="empty" colspan="6">No products match these filters.</td></tr>';
+        rows.innerHTML = '<tr><td class="empty" colspan="5">No products match these filters.</td></tr>';
       }
     }
 
@@ -193,39 +190,56 @@
       });
       return `/*
  * WHITE PALACE CATALOG AND PRICING
- * Change STANDARD_PRICE once to update every Standard globe's base price.
+ * Change REGULAR_PRICE once to update every Regular globe's base price.
  * Change PREMIUM_TREE_ADDON once to update every Premium (+ Tree) globe's extra cost.
- * A finish adjustment is added after those values. Set priceOverride on one catalog item
- * to replace its calculated price when that individual product needs a special price.
+ * Set priceOverride on one catalog item to replace its calculated price.
  */
-const STANDARD_PRICE = ${Number(config.standardPrice)};
+import { renderGlobe } from "./globe-art.js";
+
+const REGULAR_PRICE = ${Number(config.regularPrice)};
 const PREMIUM_TREE_ADDON = ${Number(config.premiumTreeAddon)};
 const CURRENCY_SYMBOL = ${JSON.stringify(config.currencySymbol)};
-const FINISH_PRICE_ADJUSTMENTS = ${JSON.stringify(config.finishPriceAdjustments, null, 2)};
+export const PRODUCT_IMAGES = Object.freeze(${JSON.stringify(PRODUCT_IMAGES, null, 2)});
 
 export const PRICING_CONFIG = Object.freeze({
-  standardPrice: STANDARD_PRICE,
+  regularPrice: REGULAR_PRICE,
   premiumTreeAddon: PREMIUM_TREE_ADDON,
-  currencySymbol: CURRENCY_SYMBOL,
-  finishPriceAdjustments: Object.freeze({ ...FINISH_PRICE_ADJUSTMENTS })
+  currencySymbol: CURRENCY_SYMBOL
 });
 
 export function getItemPrice(item) {
   if (Number.isFinite(item.priceOverride)) return item.priceOverride;
   const treeAddon = item.hasTree || item.edition === "premium-tree" ? PREMIUM_TREE_ADDON : 0;
-  const finishAdjustment = FINISH_PRICE_ADJUSTMENTS[item.finish] || 0;
-  return STANDARD_PRICE + treeAddon + finishAdjustment;
+  return REGULAR_PRICE + treeAddon;
 }
 
-// IDs retain the storefront's existing URL format so saved product links continue to work.
+export function getProductName(item) {
+  return item.name;
+}
+
+export function getProductPlaceholderImage(product) {
+  return \`data:image/svg+xml;charset=utf-8,\${encodeURIComponent(renderGlobe(product))}\`;
+}
+
+export function getProductImages(product) {
+  const productImages = Array.isArray(product.images)
+    ? product.images
+    : typeof product.images === "string" ? [product.images] : [];
+  const validProductImages = productImages.filter((image) => typeof image === "string" && image.trim());
+  const validMappedImages = (PRODUCT_IMAGES[product.theme] || [])
+    .filter((image) => typeof image === "string" && image.trim());
+  const assignedImages = validProductImages.length ? validProductImages : validMappedImages;
+  return assignedImages.length ? assignedImages : [getProductPlaceholderImage(product)];
+}
+
 export const CATALOG_ITEMS = ${JSON.stringify(cleanItems, null, 2)};
 
 export const THEMES = Object.freeze([...new Set(CATALOG_ITEMS.map((item) => item.theme))]);
 `;
     }
 
-    document.getElementById("standardPrice").addEventListener("input", (event) => {
-      config.standardPrice = Math.max(0, Number(event.target.value) || 0);
+    document.getElementById("regularPrice").addEventListener("input", (event) => {
+      config.regularPrice = Math.max(0, Number(event.target.value) || 0);
       render();
     });
     document.getElementById("treeAddon").addEventListener("input", (event) => {

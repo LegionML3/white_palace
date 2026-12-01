@@ -5,7 +5,7 @@ const PREORDER_ACCESS_KEY = "c8b9a4c2-5b13-40fe-bfae-28d1cd5673e8";
 
 const products = CATALOG_ITEMS.map((item) => ({
   ...item,
-  version: item.edition === "premium-tree" || item.hasTree ? "Premium + Tree" : "Standard",
+  version: item.hasTree || item.edition === "premium-tree" ? "Premium (+ Tree)" : "Regular",
   price: getItemPrice(item)
 }));
 const dialog = document.getElementById("preorderDialog");
@@ -26,7 +26,7 @@ if (dialog) {
   let submitting = false;
 
   productSelect.innerHTML = products.map((product) =>
-    `<option value="${product.id}">${product.theme} · ${product.finish} · ${product.version} — ${product.name}</option>`
+    `<option value="${product.id}">${product.theme} · ${product.version} — ${product.name}</option>`
   ).join("");
 
   function formatMoney(value) {
@@ -45,7 +45,6 @@ if (dialog) {
     const summary = [
       `Product: ${product.name}`,
       `Theme: ${product.theme}`,
-      `Finish: ${product.finish}`,
       `Edition: ${edition}`,
       `Quantity: ${quantity}`,
       `Total: ${formatMoney(total)}`,
@@ -61,7 +60,7 @@ if (dialog) {
     const order = orderDetails();
     document.getElementById("preorderSummaryProduct").textContent = order.product.name;
     document.getElementById("preorderSummaryTheme").textContent = order.product.theme;
-    document.getElementById("preorderSummaryEdition").textContent = `${order.product.finish} · ${order.edition}`;
+    document.getElementById("preorderSummaryEdition").textContent = order.edition;
     document.getElementById("preorderSummaryQuantity").textContent = String(order.quantity);
     document.getElementById("preorderSummaryTotal").textContent = formatMoney(order.total);
     form.elements.namedItem("product_name").value = order.product.name;
