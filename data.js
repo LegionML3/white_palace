@@ -19,10 +19,8 @@ export const PRODUCT_IMAGES = Object.freeze({
     "premium-tree": ["./assets/products/penguin/IMG_7589.webp"]
   },
   Santa: {
-    regular: [
-      "./assets/products/santa/IMG_7568.webp",
-      "./assets/products/santa/IMG_7500.webp"
-    ]
+    regular: ["./assets/products/santa/IMG_7500.webp"],
+    "premium-tree": ["./assets/products/santa/IMG_7568.webp"]
   },
   Star: {
     regular: ["./assets/products/star/IMG_7542.webp"],
