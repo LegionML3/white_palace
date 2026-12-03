@@ -68,10 +68,9 @@ body.product-body {
 .gallery-atmosphere i:nth-child(8) { --top:91%;--left:43%;--size:2px;--duration:9s;--delay:-1s; }
 @keyframes snow-drift { to { transform:translate3d(8px,-22px,0); opacity:.2; } }
 .gallery-stage {
-  position:relative; isolation:isolate; width:100%; height:min(72vh,760px); min-height:480px;
+  position:relative; isolation:isolate; width:100%; height:min(72vh,760px); min-height:480px; margin:0;
   display:grid; place-items:center; overflow:hidden; padding:0; border:0; border-radius:2px;
   background:radial-gradient(ellipse at 50% 54%,rgba(221,238,252,.94),rgba(247,251,255,.54) 52%,transparent 77%);
-  cursor:zoom-in;
 }
 .stage-halo {
   position:absolute; z-index:-1; left:50%; bottom:13%; width:62%; height:12%;
@@ -79,19 +78,16 @@ body.product-body {
   transform:translateX(-50%);
 }
 .gallery-image {
-  position:absolute; top:8%; left:8%; width:84%; height:84%; display:block;
-  padding:0; object-fit:contain;
+  position:absolute; top:0; left:0; width:100%; height:100%; display:block;
+  padding:10px 12px 34px; object-fit:contain;
   filter:drop-shadow(0 20px 24px rgba(38,75,104,.2)) drop-shadow(0 0 20px rgba(143,196,238,.22));
-  transition:filter 500ms ease; pointer-events:none;
+  pointer-events:none;
 }
-.gallery-stage:hover .gallery-image { filter:drop-shadow(0 24px 30px rgba(38,75,104,.24)) drop-shadow(0 0 26px rgba(143,196,238,.28)); }
-.gallery-caption,.gallery-zoom-hint {
+.gallery-caption {
   position:absolute; bottom:14px; color:var(--slate); font:9px "IBM Plex Mono",monospace;
-  letter-spacing:.16em; text-transform:uppercase; pointer-events:none;
+  letter-spacing:.16em; text-transform:uppercase; pointer-events:none; z-index:1;
 }
 .gallery-caption { left:12px; }
-.gallery-zoom-hint { right:12px; opacity:0; transition:opacity 180ms ease; }
-.gallery-stage:hover .gallery-zoom-hint { opacity:1; }
 .gallery-footer {
   position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between;
   gap:20px; padding:8px 8px 0; border-top:1px solid var(--line);
@@ -107,30 +103,6 @@ body.product-body {
 .thumb-label { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
 .thumb:hover { border-color:var(--ice); }
 .thumb.active { border-color:var(--gold); background:var(--pale); }
-.gallery-lightbox {
-  position:fixed; inset:0; width:min(1100px,calc(100% - 32px)); max-width:none;
-  height:min(92vh,950px); max-height:none; overflow:hidden; padding:52px 72px 56px;
-  border:1px solid var(--line); border-radius:14px; background:var(--white); color:var(--navy);
-}
-.gallery-lightbox[open] { display:grid; place-items:center; margin:auto; }
-.gallery-lightbox:not([open]) { display:none; }
-.gallery-lightbox::backdrop { background:rgba(38,75,104,.55); backdrop-filter:blur(6px); }
-.lightbox-image {
-  position:absolute; top:5%; left:5%; width:90%; height:90%;
-  min-height:0; object-fit:contain; pointer-events:none;
-}
-.lightbox-close,.lightbox-arrow {
-  position:absolute; z-index:2; display:grid; place-items:center; border:1px solid var(--line);
-  background:rgba(255,255,255,.96); color:var(--navy); cursor:pointer;
-}
-.lightbox-close { top:14px; right:14px; width:42px; height:42px; border-radius:50%; font:28px/1 Arial,sans-serif; }
-.lightbox-arrow { top:50%; width:48px; height:58px; border-radius:14px; font:38px/1 Georgia,serif; transform:translateY(-50%); }
-.lightbox-previous { left:14px; }
-.lightbox-next { right:14px; }
-.lightbox-close:hover,.lightbox-arrow:hover { border-color:var(--ice-blue); color:var(--navy); background:var(--pale); }
-.lightbox-caption,.lightbox-help { position:absolute; left:0; right:0; margin:0; text-align:center; pointer-events:none; }
-.lightbox-caption { bottom:26px; font:12px "IBM Plex Mono",monospace; letter-spacing:.08em; }
-.lightbox-help { bottom:9px; color:var(--muted); font-size:10px; }
 .product-details { min-width:0; max-width:520px; padding:8px 0 0; }
 .product-hook { margin:0 0 24px; color:var(--slate); font:500 clamp(18px,2vw,25px)/1.25 "Cormorant Garamond",Georgia,serif; }
 .product-kicker { display:flex; align-items:center; gap:9px; margin:0 0 11px; color:var(--champagne); font:10px "IBM Plex Mono",monospace; letter-spacing:.18em; text-transform:uppercase; }
@@ -249,11 +221,6 @@ body.product-body {
   .reservation-row { align-items:stretch; }
   .quantity-control { min-width:76px; }
   .reserve-button { min-width:0; flex:1; padding-inline:15px; }
-  .gallery-lightbox { width:calc(100% - 16px); height:min(90vh,760px); padding:48px 46px 52px; }
-  .lightbox-close { top:8px; right:8px; }
-  .lightbox-previous { left:6px; }
-  .lightbox-next { right:6px; }
-  .lightbox-arrow { width:36px; height:48px; }
   .preorder-shell { padding:25px 18px 20px; }
   .preorder-fields { grid-template-columns:1fr; }
   .preorder-note { grid-column:auto; }
@@ -263,5 +230,5 @@ body.product-body {
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto; }
   .product-page,.gallery-atmosphere i { animation:none; }
-  .gallery-image,.thumb,.option-button,.reserve-button,.reserve-button>span:last-child,.gallery-zoom-hint { transition:none; }
+  .thumb,.option-button,.reserve-button,.reserve-button>span:last-child { transition:none; }
 }

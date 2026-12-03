@@ -32,12 +32,11 @@
       <div class="gallery-atmosphere" aria-hidden="true">
         <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
       </div>
-      <button class="gallery-stage" id="galleryOpen" type="button" aria-label="Open product image in full screen">
+      <figure class="gallery-stage">
         <span class="stage-halo" aria-hidden="true"></span>
         <img class="gallery-image" id="galleryImage" alt="">
-        <span class="gallery-caption" id="galleryCaption">Winter scene</span>
-        <span class="gallery-zoom-hint" aria-hidden="true">Explore the details</span>
-      </button>
+        <figcaption class="gallery-caption" id="galleryCaption">Winter scene</figcaption>
+      </figure>
       <div class="gallery-footer">
         <p>WHITE PALACE · WINTER OBJECTS</p>
         <div class="media-strip" id="mediaStrip" role="group" aria-label="Choose a product view"></div>
@@ -90,15 +89,6 @@
       <a class="browse-link" href="./index.html#catalog">Discover the collection <span aria-hidden="true">↗</span></a>
     </section>
   </main>
-
-  <dialog class="gallery-lightbox" id="galleryLightbox" aria-label="Product image viewer">
-    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close image viewer">×</button>
-    <button class="lightbox-arrow lightbox-previous" id="lightboxPrevious" type="button" aria-label="Previous image">‹</button>
-    <img class="lightbox-image" id="lightboxImage" alt="">
-    <button class="lightbox-arrow lightbox-next" id="lightboxNext" type="button" aria-label="Next image">›</button>
-    <p class="lightbox-caption" id="lightboxCaption"></p>
-    <p class="lightbox-help">Use ← and → to browse · Esc to close</p>
-  </dialog>
 
   <dialog class="preorder-dialog" id="preorderDialog" aria-label="Reserve a mini snow globe" aria-labelledby="preorderTitle">
     <div class="preorder-shell">
