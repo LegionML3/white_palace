@@ -1,6 +1,6 @@
 /*
  * PRODUCT PHOTOS
- * Put each PNG in assets/products/<theme>/ and add its relative path below.
+ * Put each transparent product image in assets/products/<theme>/ and add its path below.
  * Designs without assigned photos use their themed snow-globe illustration.
  */
 import { renderGlobe } from "./globe-art.js";
@@ -15,10 +15,34 @@ const PREMIUM_TREE_ADDON = 0.5;
 const CURRENCY_SYMBOL = "$";
 
 export const PRODUCT_IMAGES = Object.freeze({
+  Penguin: [
+    "./assets/products/penguin/IMG_7589.webp"
+  ],
+  Santa: [
+    "./assets/products/santa/IMG_7568.webp"
+  ],
+  Star: [
+    "./assets/products/star/IMG_7582.webp",
+    "./assets/products/star/IMG_7542.webp"
+  ],
+  Reindeer: [
+    "./assets/products/reindeer/IMG_7546.webp"
+  ],
+  Elf: [
+    "./assets/products/elf/IMG_7527.webp",
+    "./assets/products/elf/IMG_7556.webp"
+  ],
   Snowman: [
+    "./assets/products/snowman/IMG_7531.webp",
+    "./assets/products/snowman/IMG_7576.webp",
+    "./assets/products/snowman/IMG_7500.webp",
     "./assets/products/snowman/IMG_0964-removebg-preview.png",
     "./assets/products/snowman/IMG_0966-removebg-preview.png",
     "./assets/products/snowman/IMG_0969-removebg-preview.png"
+  ],
+  "Christmas Tree": [
+    "./assets/products/christmas-tree/IMG_7584.webp",
+    "./assets/products/christmas-tree/IMG_7511.webp"
   ]
 });
 
