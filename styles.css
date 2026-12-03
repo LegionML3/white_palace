@@ -196,7 +196,8 @@ a { color: inherit; text-decoration: none; }
   filter: drop-shadow(0 18px 24px rgba(15, 41, 66, 0.16));
   transition: transform 260ms var(--spring);
 }
-.globe-art img:hover { transform: scale(1.025); }
+.globe-art img { position: absolute; top: 7%; left: 7%; width: 86%; height: 86%; padding: 0; }
+.globe-art img:hover { transform: none; }
 .globe-art.is-photo::after { display: none; }
 .product-info { position: absolute; z-index: 8; left: 42px; bottom: 112px; min-width: 260px; }
 .product-name { display: block; margin-bottom: 5px; color: var(--navy); font-family: "Federo",Georgia,serif; font-size: 25px; }
@@ -275,11 +276,11 @@ a { color: inherit; text-decoration: none; }
   background: rgba(209,228,241,.72); box-shadow: 0 7px 15px rgba(38,75,104,.1);
 }
 .card-art .product-art-image {
-  position: relative; width: 100%; height: 100%; padding: 16px; object-fit: contain;
+  position: absolute; top: 9%; left: 9%; width: 82%; height: 82%; padding: 0; object-fit: contain;
   filter: drop-shadow(0 18px 24px rgba(15, 41, 66, 0.16));
-  transition: transform 260ms var(--spring);
+  transition: filter 260ms var(--spring);
 }
-.product-card:hover .card-art .product-art-image { transform: scale(1.035); }
+.product-card:hover .card-art .product-art-image { filter: drop-shadow(0 20px 28px rgba(15, 41, 66, 0.2)); }
 .card-body { padding: 16px; border-top: 1px solid var(--border); }
 .card-theme { color: var(--navy); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; }
 .card-name { min-height: 48px; margin: 5px 0 10px; color: var(--navy); font-family: "Federo",Georgia,serif; font-size: 22px; line-height: 1.05; }

@@ -15,35 +15,39 @@ const PREMIUM_TREE_ADDON = 0.5;
 const CURRENCY_SYMBOL = "$";
 
 export const PRODUCT_IMAGES = Object.freeze({
-  Penguin: [
-    "./assets/products/penguin/IMG_7589.webp"
-  ],
-  Santa: [
-    "./assets/products/santa/IMG_7568.webp"
-  ],
-  Star: [
-    "./assets/products/star/IMG_7582.webp",
-    "./assets/products/star/IMG_7542.webp"
-  ],
-  Reindeer: [
-    "./assets/products/reindeer/IMG_7546.webp"
-  ],
-  Elf: [
-    "./assets/products/elf/IMG_7527.webp",
-    "./assets/products/elf/IMG_7556.webp"
-  ],
-  Snowman: [
-    "./assets/products/snowman/IMG_7531.webp",
-    "./assets/products/snowman/IMG_7576.webp",
-    "./assets/products/snowman/IMG_7500.webp",
-    "./assets/products/snowman/IMG_0964-removebg-preview.png",
-    "./assets/products/snowman/IMG_0966-removebg-preview.png",
-    "./assets/products/snowman/IMG_0969-removebg-preview.png"
-  ],
-  "Christmas Tree": [
-    "./assets/products/christmas-tree/IMG_7584.webp",
-    "./assets/products/christmas-tree/IMG_7511.webp"
-  ]
+  Penguin: {
+    "premium-tree": ["./assets/products/penguin/IMG_7589.webp"]
+  },
+  Santa: {
+    regular: [
+      "./assets/products/santa/IMG_7568.webp",
+      "./assets/products/santa/IMG_7500.webp"
+    ]
+  },
+  Star: {
+    regular: ["./assets/products/star/IMG_7542.webp"],
+    "premium-tree": ["./assets/products/star/IMG_7582.webp"]
+  },
+  Reindeer: {
+    regular: ["./assets/products/reindeer/IMG_7546.webp"]
+  },
+  Elf: {
+    regular: ["./assets/products/elf/IMG_7527.webp"],
+    "premium-tree": ["./assets/products/elf/IMG_7556.webp"]
+  },
+  Snowman: {
+    regular: [
+      "./assets/products/snowman/IMG_7531.webp",
+      "./assets/products/snowman/IMG_0964-removebg-preview.png",
+      "./assets/products/snowman/IMG_0966-removebg-preview.png",
+      "./assets/products/snowman/IMG_0969-removebg-preview.png"
+    ],
+    "premium-tree": ["./assets/products/snowman/IMG_7576.webp"]
+  },
+  "Christmas Tree": {
+    regular: ["./assets/products/christmas-tree/IMG_7511.webp"],
+    "premium-tree": ["./assets/products/christmas-tree/IMG_7584.webp"]
+  }
 });
 
 export const PRICING_CONFIG = Object.freeze({
@@ -71,7 +75,8 @@ export function getProductImages(product) {
     ? product.images
     : typeof product.images === "string" ? [product.images] : [];
   const validProductImages = productImages.filter((image) => typeof image === "string" && image.trim());
-  const validMappedImages = (PRODUCT_IMAGES[product.theme] || [])
+  const edition = product.edition === "premium-tree" || product.hasTree ? "premium-tree" : "regular";
+  const validMappedImages = (PRODUCT_IMAGES[product.theme]?.[edition] || [])
     .filter((image) => typeof image === "string" && image.trim());
   const assignedImages = validProductImages.length ? validProductImages : validMappedImages;
   return assignedImages.length ? assignedImages : [getProductPlaceholderImage(product)];
